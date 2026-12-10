@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Mail Studio",
+  "version": "1.0.0",
+  "description": "Adds an e-mail button on Molenland.eu that opens Outlook.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "128": "128icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "128icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://molenland.eu/*",
+        "https://www.molenland.eu/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
